@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>W2A Radar · 45+</title>
+<style>
+  :root {
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --line: #e2e2e2; --hover: #f3f6fb;
+    --s1: #257de0; --s1-soft: #e6f0fc; --muted-bar: #c9c9c9;
+    --good: #006c10; --warn-bg: #fff4d6; --warn-ink: #6b4a00; --err-bg: #fde8e8; --err-ink: #8a1f1f;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --line: #2c2c2c; --hover: #20252d;
+      --s1: #338ced; --s1-soft: #1c2a3d; --muted-bar: #4a4a4a;
+      --good: #53c556; --warn-bg: #3a2e0c; --warn-ink: #f6d58a; --err-bg: #3d1717; --err-ink: #f5b3b3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 24px 64px; }
+  header h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header .meta { color: var(--ink-2); font-size: 13px; }
+  .banner { border-radius: var(--radius); padding: 10px 14px; margin: 12px 0 0; font-size: 13px; }
+  .banner.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .banner.err { background: var(--err-bg); color: var(--err-ink); }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end;
+             margin: 20px 0 12px; padding: 14px 16px; background: var(--surface);
+             border: 1px solid var(--line); border-radius: var(--radius); }
+  .f { display: flex; flex-direction: column; gap: 4px; }
+  .f label { font-size: 12px; color: var(--ink-2); }
+  .f input, .f select { height: 32px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+                        border-radius: 8px; padding: 0 10px; font: inherit; }
+  .f input[type=number] { width: 104px; }
+  .f input[type=search] { width: 220px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; height: 32px; }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 0 12px; font: inherit; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--s1); color: #fff; }
+  .spacer { flex: 1; }
+  .btn { height: 32px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+         border-radius: 8px; padding: 0 12px; font: inherit; cursor: pointer; }
+  .btn:hover { background: var(--hover); }
+  .count { color: var(--ink-2); font-size: 13px; margin: 0 2px 8px; }
+  .tablewrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 1180px; }
+  th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; font-weight: 600; color: var(--ink-2); position: sticky; top: 0; background: var(--surface); cursor: pointer; user-select: none; }
+  th.l, td.l { text-align: left; }
+  th .arr { opacity: .6; }
+  tbody tr.row { cursor: pointer; }
+  tbody tr.row:hover { background: var(--hover); }
+  tbody tr.row.open { background: var(--hover); }
+  td.name { white-space: normal; min-width: 220px; max-width: 300px; }
+  td.name b { display: block; font-weight: 600; }
+  td.name span { color: var(--ink-2); font-size: 12px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sub { color: var(--ink-2); font-size: 12px; }
+  .pos { color: var(--good); }
+  .chips { display: inline-flex; gap: 4px; }
+  .chip { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--s1-soft); color: var(--ink); }
+  .share { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+  .share i { display: inline-block; width: 44px; height: 6px; border-radius: 3px; background: var(--grid); position: relative; overflow: hidden; }
+  .share i b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--s1); border-radius: 3px; }
+  td.detail { padding: 0; text-align: left; white-space: normal; background: var(--page); }
+  .dgrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 16px; padding: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .card h3 { margin: 0 0 2px; font-size: 14px; }
+  .card .cap { color: var(--ink-2); font-size: 12px; margin-bottom: 8px; }
+  .chart { position: relative; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px;
+         padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); display: none; z-index: 5; }
+  .ages .r { display: grid; grid-template-columns: 56px 1fr 48px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+  .ages .bar { height: 14px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+  .ages .bar b { display: block; height: 100%; border-radius: 4px; }
+  .ads { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .ad { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 13px; }
+  .ad .t { font-weight: 600; margin-bottom: 4px; }
+  .ad .b { color: var(--ink); margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .ad .m { color: var(--ink-2); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; }
+  a { color: var(--s1); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; padding: 0 16px 16px; font-size: 13px; }
+  .empty { padding: 40px; text-align: center; color: var(--ink-2); }
+  svg text { fill: var(--ink-2); font-size: 11px; }
+  @media (max-width: 860px) { .dgrid { grid-template-columns: 1fr; } .wrap { padding: 16px 12px 48px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>W2A Radar · 45+ auditorija</h1>
+    <div class="meta" id="meta">Kraunama…</div>
+    <div id="banners"></div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtrai">
+    <div class="f"><label>Šalis</label><div class="seg" id="country"></div></div>
+    <div class="f"><label for="minShare">Min. 45+ dalis, %</label><input id="minShare" type="number" min="0" max="100" step="5"></div>
+    <div class="f"><label for="minReach">Min. aprėptis</label><input id="minReach" type="number" min="0" step="500"></div>
+    <div class="f"><label for="minAds">Min. aktyvių reklamų</label><input id="minAds" type="number" min="1" step="1"></div>
+    <div class="f"><label for="sort">Rikiuoti pagal</label>
+      <select id="sort">
+        <option value="growth">Prieaugis 7 d.</option>
+        <option value="growthPct">Prieaugis 7 d., %</option>
+        <option value="reach">Aprėptis</option>
+        <option value="share">45+ dalis</option>
+        <option value="new">Naujos reklamos 14 d.</option>
+        <option value="ads">Aktyvios reklamos</option>
+      </select></div>
+    <div class="f"><label for="q">Paieška</label><input id="q" type="search" placeholder="Pavadinimas, domenas, žodis"></div>
+    <div class="spacer"></div>
+    <button class="btn" id="csv" type="button">Atsisiųsti CSV</button>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const T = {TOT:0, KNOWN:1, A45:2, A55:3, A65:4, FEM:5, MALE:6};
+const fmt = new Intl.NumberFormat("lt-LT");
+const nf = v => fmt.format(Math.round(v));
+const pct = v => (v * 100).toFixed(0) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const adUrl = id => `https://www.facebook.com/ads/library/?id=${encodeURIComponent(id)}`;
+const pageUrl = pid => `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=${encodeURIComponent(pid)}`;
+
+let DATA = null, rows = [], openPid = null;
+const S = { country: "ALL", minShare: 50, minReach: 1000, minAds: 1, sort: "growth", q: "" };
+
+function store(k, v) { try { localStorage.setItem("w2a_" + k, JSON.stringify(v)); } catch (e) {} }
+function recall(k, d) { try { const v = localStorage.getItem("w2a_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+
+const COLS = [
+  {k: "rank", t: "#", s: null},
+  {k: "name", t: "Reklamuotojas", s: null, l: true},
+  {k: "ads", t: "Aktyvios", s: "ads"},
+  {k: "new", t: "Naujos 14 d.", s: "new"},
+  {k: "reach", t: "Aprėptis", s: "reach"},
+  {k: "growth", t: "Prieaugis 7 d.", s: "growth"},
+  {k: "share", t: "45+", s: "share"},
+  {k: "s55", t: "55+", s: null},
+  {k: "s65", t: "65+", s: null},
+  {k: "fem", t: "Moterys", s: null},
+  {k: "cc", t: "Šalys", s: null, l: true},
+  {k: "since", t: "Sukasi nuo", s: null},
+  {k: "trend", t: "Nauja aprėptis / d.", s: null, l: true},
+];
+
+function metrics(a, cc) {
+  const m = a.m[cc];
+  if (!m) return null;
+  const x = m.arr, known = x[T.KNOWN] || 0;
+  const s45 = known ? (x[T.A45] + x[T.A55] + x[T.A65]) / known : 0;
+  const s55 = known ? (x[T.A55] + x[T.A65]) / known : 0;
+  const s65 = known ? x[T.A65] / known : 0;
+  const g = x[T.FEM] + x[T.MALE];
+  const reach = x[T.TOT];
+  const growth = m.g;
+  return { reach, ads: m.ads, new: m.new, growth, growthPct: reach - growth > 0 ? growth / (reach - growth) : 0,
+           share: s45, s55, s65, fem: g ? x[T.FEM] / g : 0, arr: x };
+}
+
+function daily(series) {
+  if (!series) return [];
+  const out = [];
+  for (let i = 1; i < series.length; i++) out.push(Math.max(0, series[i] - series[i - 1]));
+  return out;
+}
+
+function compute() {
+  const q = S.q.trim().toLowerCase();
+  rows = [];
+  for (const a of DATA.advertisers) {
+    const m = metrics(a, S.country);
+    if (!m) continue;
+    if (m.share * 100 < S.minShare || m.reach < S.minReach || m.ads < S.minAds) continue;
+    if (q) {
+      const hay = (a.name + " " + a.domains.join(" ") + " " + a.kw.join(" ") + " " +
+                   a.top.map(t => t.t + " " + t.b).join(" ")).toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    const all = metrics(a, "ALL");
+    const ccShare = DATA.markets.map(c => [c, a.m[c] ? a.m[c].arr[T.TOT] : 0]).filter(x => x[1] > 0);
+    const ccTot = ccShare.reduce((s, x) => s + x[1], 0) || 1;
+    rows.push({ a, m, all, cc: ccShare.map(([c, v]) => [c, v / ccTot]), daily: daily(a.series[S.country]) });
+  }
+  const key = S.sort;
+  rows.sort((x, y) => (y.m[key] ?? 0) - (x.m[key] ?? 0) || y.m.reach - x.m.reach);
+}
+
+function shareCell(v) {
+  return `<span class="share num">${pct(v)}<i><b style="width:${Math.min(100, v * 100).toFixed(1)}%"></b></i></span>`;
+}
+
+function spark(vals) {
+  const v = vals.slice(-30);
+  if (v.length < 2) return `<span class="sub">–</span>`;
+  const w = 120, h = 26, max = Math.max(...v, 1);
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * (w - 2) + 1).toFixed(1)},${(h - 2 - y / max * (h - 4)).toFixed(1)}`).join(" ");
+  return `<svg width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+function renderHead() {
+  document.getElementById("thead").innerHTML = COLS.map(c =>
+    `<th class="${c.l ? "l" : ""}" data-sort="${c.s || ""}" ${c.s ? 'title="Rikiuoti"' : ""}>${c.t}${c.s && c.s === S.sort ? ' <span class="arr">↓</span>' : ""}</th>`).join("");
+}
+
+function renderTable() {
+  const tb = document.getElementById("tbody");
+  const growthReady = DATA.n_days >= (DATA.build.growth_window_days + 1);
+  document.getElementById("count").textContent =
+    `Atitinka filtrus: ${rows.length} reklamuotojų iš ${DATA.advertisers.length}` + (S.country !== "ALL" ? ` · šalis ${S.country}` : "");
+  if (!rows.length) { tb.innerHTML = `<tr><td colspan="${COLS.length}" class="empty">Nėra reklamuotojų pagal šiuos filtrus. Pabandyk sumažinti slenksčius.</td></tr>`; return; }
+  const html = [];
+  rows.slice(0, 500).forEach((r, i) => {
+    const a = r.a, m = r.m, open = openPid === a.pid;
+    const g = (m.growth > 0 && growthReady)
+      ? `<span class="num pos">+${nf(m.growth)}</span><div class="sub num">${m.growthPct ? "+" + (m.growthPct * 100).toFixed(1) + "%" : ""}</div>`
+      : (m.growth > 0 ? `<span class="num">+${nf(m.growth)}</span><div class="sub">dalinis</div>` : `<span class="sub">–</span>`);
+    html.push(`<tr class="row${open ? " open" : ""}" data-pid="${esc(a.pid)}" tabindex="0" aria-expanded="${open}">
+      <td class="num sub">${i + 1}</td>
+      <td class="l name"><b>${esc(a.name || "(be pavadinimo)")}</b><span>${esc(a.domains.join(", "))}</span></td>
+      <td class="num">${nf(m.ads)}</td>
+      <td class="num">${m.new ? nf(m.new) : "–"}</td>
+      <td class="num">${nf(m.reach)}</td>
+      <td>${g}</td>
+      <td>${shareCell(m.share)}</td>
+      <td class="num">${pct(m.s55)}</td>
+      <td class="num">${pct(m.s65)}</td>
+      <td class="num">${pct(m.fem)}</td>
+      <td class="l"><span class="chips">${r.cc.map(([c, s]) => `<span class="chip" title="${c}: ${pct(s)} aprėpties tarp stebimų šalių">${c} ${pct(s)}</span>`).join("")}</span></td>
+      <td class="num sub">${esc(a.first_start || "–")}</td>
+      <td class="l">${spark(r.daily)}</td>
+    </tr>`);
+    if (open) html.push(`<tr><td class="detail" colspan="${COLS.length}">${detail(r)}</td></tr>`);
+  });
+  tb.innerHTML = html.join("");
+  if (openPid) drawDaily(rows.find(r => r.a.pid === openPid));
+}
+
+function detail(r) {
+  const a = r.a, x = r.m.arr, known = x[T.KNOWN] || 1;
+  const under = Math.max(0, known - x[T.A45] - x[T.A55] - x[T.A65]);
+  const ages = [["<45", under, false], ["45–54", x[T.A45], true], ["55–64", x[T.A55], true], ["65+", x[T.A65], true]];
+  const ageHtml = ages.map(([l, v, hi]) => `<div class="r"><span>${l}</span><span class="bar"><b style="width:${(v / known * 100).toFixed(1)}%;background:${hi ? "var(--s1)" : "var(--muted-bar)"}"></b></span><span class="num" style="text-align:right">${pct(v / known)}</span></div>`).join("");
+  const ads = a.top.map(t => `<div class="ad">
+      <div class="t">${esc(t.t || "(be antraštės)")}</div>
+      <div class="b">${esc(t.b)}</div>
+      <div class="m"><span>Aprėptis ${nf(t.r)}</span><span>45+ ${pct(t.s45)}</span>${t.g != null ? `<span>+${nf(t.g)} per 7 d.</span>` : ""}<span>nuo ${esc(t.s || "?")}</span></div>
+      <div class="m">${t.kw.map(k => `<span class="chip">${esc(k)}</span>`).join("")}</div>
+      <a href="${adUrl(t.id)}" target="_blank" rel="noopener">Atidaryti Ad Library ↗</a>
+    </div>`).join("");
+  const country = S.country === "ALL" ? "visose ES šalyse" : S.country;
+  return `<div class="dgrid">
+    <div class="card"><h3>Nauja aprėptis per dieną</h3><div class="cap">Visų reklamuotojo reklamų aprėpties prieaugis, ${country}</div>
+      <div class="chart" id="dchart"><div class="tip" id="dtip"></div></div></div>
+    <div class="card ages"><h3>Auditorija pagal amžių</h3><div class="cap">Aktyvių reklamų aprėptis, ${country}. Moterys: ${pct(r.m.fem)}</div>${ageHtml}
+      <div class="cap" style="margin-top:12px">Raktažodžiai, kuriais rasta: ${esc(a.kw.join(", ") || "–")}</div></div>
+    <div class="ads">${ads}</div>
+  </div>
+  <div class="links"><a href="${pageUrl(a.pid)}" target="_blank" rel="noopener">Visos reklamuotojo reklamos Ad Library ↗</a>
+    ${a.domains.map(d => `<a href="https://${esc(d)}" target="_blank" rel="noopener">${esc(d)} ↗</a>`).join("")}</div>`;
+}
+
+function drawDaily(r) {
+  const el = document.getElementById("dchart");
+  if (!el || !r) return;
+  const vals = r.daily, dates = DATA.series_dates.slice(1);
+  const n = vals.length;
+  const tip = document.getElementById("dtip");
+  if (n < 1) { el.insertAdjacentHTML("beforeend", `<div class="sub">Reikia bent 2 dienų duomenų.</div>`); return; }
+  const W = Math.max(320, el.clientWidth), H = 220, pl = 52, pr = 8, pt = 10, pb = 24;
+  const max = Math.max(...vals, 1);
+  const nice = (() => { const p = Math.pow(10, Math.floor(Math.log10(max))); const m = max / p; return (m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; })();
+  const y = v => pt + (H - pt - pb) * (1 - v / nice);
+  const bw = (W - pl - pr) / n, gap = Math.min(2, bw * 0.2);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Nauja aprėptis per dieną">`;
+  for (let i = 0; i <= 4; i++) {
+    const v = nice * i / 4, yy = y(v);
+    s += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="${i ? "var(--grid)" : "var(--axis)"}" stroke-width="1"/>`;
+    s += `<text x="${pl - 6}" y="${yy + 4}" text-anchor="end">${nf(v)}</text>`;
+  }
+  vals.forEach((v, i) => {
+    const x = pl + i * bw + gap / 2, w = Math.max(1, bw - gap), yy = y(v), h = H - pb - yy;
+    const r = Math.min(4, w / 2, h);
+    s += h > 0 ? `<path d="M${x},${H - pb} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + w - r} Q${x + w},${yy} ${x + w},${yy + r} V${H - pb} Z" fill="var(--s1)"/>` : "";
+  });
+  const step = Math.ceil(n / 6);
+  dates.forEach((d, i) => { if (i % step === 0 || i === n - 1) s += `<text x="${pl + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${d.slice(5)}</text>`; });
+  s += `<rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}" fill="transparent" id="dhit"/></svg>`;
+  el.insertAdjacentHTML("beforeend", s);
+  const hit = document.getElementById("dhit");
+  hit.addEventListener("mousemove", e => {
+    const rect = el.getBoundingClientRect();
+    const i = Math.min(n - 1, Math.max(0, Math.floor((e.clientX - rect.left - pl) / bw)));
+    tip.style.display = "block";
+    tip.style.left = (pl + i * bw + bw / 2) + "px";
+    tip.style.top = y(vals[i]) + "px";
+    tip.innerHTML = `${esc(dates[i])}: <b>+${nf(vals[i])}</b>`;
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+}
+
+function render() { compute(); renderHead(); renderTable(); }
+
+function exportCsv() {
+  const head = ["reklamuotojas","domenai","aktyvios","naujos_14d","apreptis","prieaugis_7d","prieaugis_7d_pct","dalis_45plus","dalis_55plus","dalis_65plus","moterys","salys","sukasi_nuo","raktazodziai","ad_library"];
+  const lines = [head.join(";")];
+  for (const r of rows) {
+    const a = r.a, m = r.m;
+    lines.push([a.name, a.domains.join(" "), m.ads, m.new, m.reach, m.growth, (m.growthPct * 100).toFixed(1),
+      (m.share * 100).toFixed(1), (m.s55 * 100).toFixed(1), (m.s65 * 100).toFixed(1), (m.fem * 100).toFixed(1),
+      r.cc.map(([c, s]) => `${c}:${(s * 100).toFixed(0)}%`).join(" "), a.first_start, a.kw.join(", "), pageUrl(a.pid)]
+      .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"));
+  }
+  const blob = new Blob(["﻿" + lines.join("\n")], {type: "text/csv;charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `w2a-radar-${DATA.last_date}-${S.country}.csv`;
+  link.click();
+}
+
+function banners() {
+  const b = [], st = DATA.state || {};
+  if (st.last_error) b.push(`<div class="banner err"><b>Paskutinis traukimas nepavyko (${esc(st.last_error_date)}).</b> ${esc(st.last_error)} Atnaujink META_ACCESS_TOKEN GitHub nustatymuose.</div>`);
+  if (st.token_expires) {
+    const days = Math.round((new Date(st.token_expires) - new Date()) / 864e5);
+    if (days <= 10) b.push(`<div class="banner warn">Meta tokeno galiojimas baigiasi ${esc(st.token_expires)} (liko ${days} d.). Sugeneruok naują ir atnaujink GitHub Secret.</div>`);
+  }
+  if (DATA.n_days && DATA.n_days < DATA.build.growth_window_days + 1)
+    b.push(`<div class="banner warn">Duomenų surinkta ${DATA.n_days} d. Pilnas 7 dienų prieaugis bus matomas po ${DATA.build.growth_window_days + 1 - DATA.n_days} d. Iki tol rodomas dalinis prieaugis.</div>`);
+  document.getElementById("banners").innerHTML = b.join("");
+}
+
+function initControls() {
+  Object.assign(S, {
+    minShare: DATA.defaults.min_share_45plus, minReach: DATA.defaults.min_reach, sort: DATA.defaults.sort,
+  });
+  for (const k of ["country", "minShare", "minReach", "minAds", "sort"]) S[k] = recall(k, S[k]);
+  if (S.country !== "ALL" && !DATA.markets.includes(S.country)) S.country = "ALL";
+  const seg = document.getElementById("country");
+  seg.innerHTML = ["ALL", ...DATA.markets].map(c => `<button type="button" data-c="${c}" class="${c === S.country ? "on" : ""}">${c === "ALL" ? "Visos" : c}</button>`).join("");
+  seg.addEventListener("click", e => {
+    const c = e.target.dataset.c; if (!c) return;
+    S.country = c; store("country", c);
+    seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+    render();
+  });
+  const bind = (id, key, num) => {
+    const el = document.getElementById(id);
+    el.value = S[key];
+    el.addEventListener("input", () => { S[key] = num ? (parseFloat(el.value) || 0) : el.value; if (key !== "q") store(key, S[key]); render(); });
+  };
+  bind("minShare", "minShare", true); bind("minReach", "minReach", true); bind("minAds", "minAds", true);
+  bind("sort", "sort", false); bind("q", "q", false);
+  document.getElementById("thead").addEventListener("click", e => {
+    const th = e.target.closest("th"); if (!th || !th.dataset.sort) return;
+    S.sort = th.dataset.sort; store("sort", S.sort); document.getElementById("sort").value = S.sort; render();
+  });
+  const toggle = tr => { const pid = tr.dataset.pid; openPid = openPid === pid ? null : pid; renderTable(); };
+  document.getElementById("tbody").addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const tr = e.target.closest("tr.row"); if (tr) toggle(tr);
+  });
+  document.getElementById("tbody").addEventListener("keydown", e => {
+    const tr = e.target.closest("tr.row"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); }
+  });
+  document.getElementById("csv").addEventListener("click", exportCsv);
+}
+
+fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  DATA = d;
+  const st = d.state || {};
+  document.getElementById("meta").textContent = d.last_date
+    ? `Duomenys iki ${d.last_date} · surinkta ${d.n_days} d. (nuo ${d.first_date}) · stebima ${nf(d.n_ads_total)} reklamų, ${nf(d.n_advertisers_total)} reklamuotojų · paskutinis traukimas: ${st.last_fetch_queries || "?"} užklausų`
+    : "Duomenų dar nėra. Paleisk GitHub Actions užduotį „Kasdienis traukimas“.";
+  banners();
+  if (!d.last_date) return;
+  initControls();
+  render();
+}).catch(err => {
+  document.getElementById("meta").textContent = "Nepavyko įkelti data.json: " + err;
+});
+</script>
+</body>
+</html>
