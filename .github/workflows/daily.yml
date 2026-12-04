@@ -1,0 +1,52 @@
+name: Kasdienis traukimas
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # kasdien 03:17 UTC (05:17 Vilniaus laiku žiemą)
+  workflow_dispatch: {}     # leidžia paleisti rankiniu būdu (Actions → Run workflow)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Traukti duomenis
+        id: fetch
+        continue-on-error: true
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+        run: python radar.py fetch
+
+      - name: Atnaujinti dashboard duomenis
+        run: python radar.py build
+
+      - name: Išsaugoti
+        run: |
+          git config user.name "w2a-radar-bot"
+          git config user.email "w2a-radar-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Duomenys $(date -u +%F)"
+          git push
+
+      - name: Pažymėti klaidą
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "Traukimas nepavyko. Dažniausia priežastis: baigėsi META_ACCESS_TOKEN galiojimas."
+          exit 1
