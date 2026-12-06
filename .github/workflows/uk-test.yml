@@ -1,0 +1,37 @@
+name: JK testas
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Patikrinti JK
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import json, os, requests
+          tok = os.environ["META_ACCESS_TOKEN"]
+          for cc, term in [("GB", "quiz"), ("GB", "personalised plan"), ("GB", "over 50"), ("IE", "quiz")]:
+              r = requests.get("https://graph.facebook.com/v25.0/ads_archive", params={
+                  "access_token": tok, "ad_type": "ALL", "ad_active_status": "ACTIVE",
+                  "search_terms": term, "ad_reached_countries": json.dumps([cc]),
+                  "fields": "id,page_name,eu_total_reach,age_country_gender_reach_breakdown", "limit": 50}, timeout=120)
+              d = r.json()
+              if "error" in d:
+                  print(cc, term, "KLAIDA:", d["error"].get("message"))
+                  continue
+              ads = d.get("data", [])
+              with_reach = sum(1 for a in ads if a.get("eu_total_reach"))
+              with_bd = sum(1 for a in ads if a.get("age_country_gender_reach_breakdown"))
+              gb_bd = sum(1 for a in ads if any(c.get("country") == "GB" for c in a.get("age_country_gender_reach_breakdown") or []))
+              print(f"{cc} | {term}: reklamų {len(ads)}, su EU reach {with_reach}, su amžiaus duomenimis {with_bd}, su GB amžiaus duomenimis {gb_bd}")
+              for a in ads[:3]:
+                  print("   ", a.get("page_name"), "| EU reach", a.get("eu_total_reach"))
+          EOF
