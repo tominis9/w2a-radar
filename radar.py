@@ -43,7 +43,9 @@ FIELDS = ",".join([
 
 # Masyvo struktūra kiekvienai šaliai: [visa aprėptis, žinomo amžiaus, 45-54, 55-64, 65+, moterys, vyrai]
 TOT, KNOWN, A45, A55, A65, FEM, MALE = range(7)
-RETRY_CODES = {1, 2, 4, 17, 32, 341, 613, 80000, 80004}
+RETRY_CODES = {1, 2, 341}
+RATE_CODES = {4, 17, 32, 613, 80000, 80004}
+PACE = {"min_interval": 12.0, "last": 0.0}
 
 
 def log(msg):
@@ -103,7 +105,9 @@ def load_snaps():
     snaps = {}
     for p in sorted(SNAP_DIR.glob("*.jsonl.gz")):
         day = p.name[:10]
-        snaps[day] = {r["id"]: r for r in read_jsonl_gz(p)}
+        recs = read_jsonl_gz(p)
+        if recs:  # tuščios dienos (pvz., sustota dėl limito) neskaičiuojamos
+            snaps[day] = {r["id"]: r for r in recs}
     return snaps
 
 
@@ -164,23 +168,60 @@ class ReduceData(Exception):
     pass
 
 
-def api_get(session, url, params=None, max_retries=7):
-    delay = 30
+class RateLimited(Exception):
+    pass
+
+
+def usage_pct(headers):
+    """Didžiausias procentas iš Meta X-App-Usage / X-Business-Use-Case-Usage antraščių."""
+    top = 0
+    for h in ("x-app-usage", "x-business-use-case-usage", "x-ad-account-usage"):
+        raw = headers.get(h)
+        if not raw:
+            continue
+        try:
+            stack = [json.loads(raw)]
+        except ValueError:
+            continue
+        while stack:
+            o = stack.pop()
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("call_count", "total_time", "total_cputime", "acc_id_util_pct") and isinstance(v, (int, float)):
+                        top = max(top, v)
+                    else:
+                        stack.append(v)
+            elif isinstance(o, list):
+                stack.extend(o)
+    return top
+
+
+def api_get(session, url, params=None, max_retries=4):
+    delay = 60
     last = ""
+    rate_hits = 0
     for _ in range(max_retries):
+        wait = PACE["min_interval"] - (time.time() - PACE["last"])
+        if wait > 0:
+            time.sleep(wait)
+        PACE["last"] = time.time()
         try:
             r = session.get(url, params=params, timeout=180)
         except requests.RequestException as e:
             last = str(e)
             log(f"Tinklo klaida ({e.__class__.__name__}), laukiu {delay}s")
             time.sleep(delay)
-            delay = min(delay * 2, 900)
+            delay = min(delay * 2, 600)
             continue
         try:
             data = r.json()
         except ValueError:
             data = {}
         if r.status_code == 200 and "error" not in data:
+            pct = usage_pct(r.headers)
+            if pct >= 75:
+                log(f"Meta limito išnaudojimas {pct}%, pauzė 5 min.")
+                time.sleep(300)
             return data
         err = data.get("error") or {}
         code = err.get("code")
@@ -192,10 +233,17 @@ def api_get(session, url, params=None, max_retries=7):
             raise TokenError(f"Tokenas negalioja arba baigėsi: {msg}")
         if code == 10 or (isinstance(code, int) and 200 <= code < 300):
             raise TokenError(f"Nėra leidimo naudoti Ad Library API: {msg}")
-        if code in RETRY_CODES or r.status_code in (429, 500, 502, 503, 504):
-            log(f"API riba ar laikina klaida ({code}). Laukiu {delay}s")
+        if code in RATE_CODES or r.status_code == 429:
+            rate_hits += 1
+            log(f"Meta užklausų limitas ({last[:160]})")
+            if rate_hits >= 2:
+                raise RateLimited(last)
+            time.sleep(180)
+            continue
+        if code in RETRY_CODES or r.status_code in (500, 502, 503, 504):
+            log(f"Laikina klaida ({code}). Laukiu {delay}s")
             time.sleep(delay)
-            delay = min(delay * 2, 900)
+            delay = min(delay * 2, 600)
             continue
         raise ApiError(last)
     raise ApiError(f"Nepavyko po {max_retries} bandymų: {last}")
@@ -284,6 +332,7 @@ def cmd_fetch(args):
     order = queries[start_idx:] + queries[:start_idx]
     deadline = time.time() + 60 * float(fc["max_runtime_minutes"])
     max_pages = args.max_pages or int(fc["max_pages_per_query"])
+    PACE["min_interval"] = float(fc.get("min_seconds_between_calls", 12))
 
     known = load_meta()
     snap_path = SNAP_DIR / f"{today}.jsonl.gz"
@@ -322,11 +371,14 @@ def cmd_fetch(args):
             rec["mk"].append(cc)
 
     def flush():
+        if not day_snaps:
+            return
         write_jsonl_gz(snap_path, sorted(day_snaps.values(), key=lambda r: r["id"]))
         write_jsonl_gz(meta_path, sorted(day_meta.values(), key=lambda r: r["id"]))
 
     done = 0
     error = None
+    note = None
     with requests.Session() as s:
         for cc, term in order:
             if time.time() > deadline:
@@ -365,6 +417,10 @@ def cmd_fetch(args):
                 error = str(e)
                 log(error)
                 break
+            except RateLimited as e:
+                note = f"Sustota dėl Meta užklausų limito po {done} užklausų; tęsiama kitą naktį. {e}"[:300]
+                log(note)
+                break
             except ApiError as e:
                 log(f"  {cc} | {term}: klaida {e}")
             done += 1
@@ -377,6 +433,7 @@ def cmd_fetch(args):
     state["next_query_index"] = (start_idx + done) % max(1, len(queries))
     state["last_fetch"] = today
     state["last_fetch_queries"] = f"{done}/{len(queries)}"
+    state["last_note"] = note or ""
     if error:
         state.update(last_error=error, last_error_date=today)
     elif done:
