@@ -336,6 +336,7 @@ function exportCsv() {
 function banners() {
   const b = [], st = DATA.state || {};
   if (st.last_error) b.push(`<div class="banner err"><b>Paskutinis traukimas nepavyko (${esc(st.last_error_date)}).</b> ${esc(st.last_error)} Atnaujink META_ACCESS_TOKEN GitHub nustatymuose.</div>`);
+  if (st.last_note) b.push(`<div class="banner warn">${esc(st.last_note)}</div>`);
   if (st.token_expires) {
     const days = Math.round((new Date(st.token_expires) - new Date()) / 864e5);
     if (days <= 10) b.push(`<div class="banner warn">Meta tokeno galiojimas baigiasi ${esc(st.token_expires)} (liko ${days} d.). Sugeneruok naują ir atnaujink GitHub Secret.</div>`);
