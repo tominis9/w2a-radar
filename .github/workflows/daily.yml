@@ -2,7 +2,7 @@ name: Kasdienis traukimas
 
 on:
   schedule:
-    - cron: "17 3 * * *"   # kasdien 03:17 UTC (05:17 Vilniaus laiku žiemą)
+    - cron: "0 22 * * *"   # kasdien 22:00 UTC = 00:00 Vilniaus laiku žiemą (01:00 vasarą)
   workflow_dispatch: {}     # leidžia paleisti rankiniu būdu (Actions → Run workflow)
 
 permissions:
