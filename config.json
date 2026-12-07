@@ -459,9 +459,10 @@
     "delivery_lookback_days": 180,
     "search_type": "KEYWORD_UNORDERED",
     "page_limit": 250,
-    "max_pages_per_query": 4,
-    "pause_seconds": 1,
-    "max_runtime_minutes": 300
+    "max_pages_per_query": 2,
+    "min_seconds_between_calls": 30,
+    "pause_seconds": 0,
+    "max_runtime_minutes": 320
   },
   "build": {
     "active_window_days": 3,
