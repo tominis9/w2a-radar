@@ -157,6 +157,7 @@ const COLS = [
   {k: "cc", t: "Šalys", s: null, l: true},
   {k: "since", t: "Sukasi nuo", s: null},
   {k: "trend", t: "Nauja aprėptis / d.", s: null, l: true},
+  {k: "lib", t: "Ad Library", s: null, l: true},
 ];
 
 function metrics(a, cc) {
@@ -244,6 +245,7 @@ function renderTable() {
       <td class="l"><span class="chips">${r.cc.map(([c, s]) => `<span class="chip" title="${c}: ${pct(s)} aprėpties tarp stebimų šalių">${c} ${pct(s)}</span>`).join("")}</span></td>
       <td class="num sub">${esc(a.first_start || "–")}</td>
       <td class="l">${spark(r.daily)}</td>
+      <td class="l"><a href="${pageUrl(a.pid)}" target="_blank" rel="noopener">Atidaryti ↗</a></td>
     </tr>`);
     if (open) html.push(`<tr><td class="detail" colspan="${COLS.length}">${detail(r)}</td></tr>`);
   });
