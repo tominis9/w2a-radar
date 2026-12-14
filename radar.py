@@ -85,6 +85,16 @@ def read_jsonl_gz(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
+def load_blocklist():
+    p = DOCS / "blocklist.json"
+    if not p.exists():
+        return set()
+    return set(json.loads(p.read_text(encoding="utf-8")).get("pids", {}))
+
+
+BLOCK = load_blocklist()
+
+
 def load_meta():
     meta = {}
     for p in sorted(META_DIR.glob("*.jsonl.gz")):
@@ -342,7 +352,7 @@ def cmd_fetch(args):
 
     def remember(ad, term, cc):
         aid = ad.get("id")
-        if not aid:
+        if not aid or str(ad.get("page_id", "")) in BLOCK:
             return
         day_snaps[aid] = {"id": aid, "r": int(ad.get("eu_total_reach") or 0),
                           "c": country_arrays(ad.get("age_country_gender_reach_breakdown"))}
@@ -505,6 +515,8 @@ def cmd_build(_args):
     for aid, h in hist.items():
         m = meta.get(aid, {})
         pid = m.get("pid") or f"?{aid}"
+        if pid in BLOCK:
+            continue
         a = adv.get(pid)
         if a is None:
             a = adv[pid] = {
