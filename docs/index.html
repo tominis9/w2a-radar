@@ -384,7 +384,12 @@ function initControls() {
   document.getElementById("csv").addEventListener("click", exportCsv);
 }
 
-fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+Promise.all([
+  fetch("data.json", {cache: "no-store"}).then(r => r.json()),
+  fetch("blocklist.json", {cache: "no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+]).then(([d, bl]) => {
+  const blocked = bl.pids || {};
+  d.advertisers = (d.advertisers || []).filter(a => !(a.pid in blocked));
   DATA = d;
   const st = d.state || {};
   document.getElementById("meta").textContent = d.last_date
