@@ -1,0 +1,18 @@
+{
+  "title": "Web2app: kėdės joga ir joga",
+  "max_pages_per_term": 6,
+  "max_pages_full": 60,
+  "min_ads_for_full": 5,
+  "max_pages_per_page": 12,
+  "min_seconds_between_calls": 20,
+  "max_runtime_minutes": 240,
+  "terms": {
+    "all": ["chair yoga", "chair pilates", "yoga for seniors", "yoga over 50", "somatic yoga", "somatic exercises", "wall pilates", "yoga plan", "yoga challenge", "28 day yoga", "yoga for weight loss", "yoga for beginners", "lazy yoga", "bed yoga", "yoga-go"],
+    "de": ["stuhl-yoga", "stuhlyoga", "yoga auf dem stuhl", "yoga für senioren", "sitzyoga", "wand-pilates", "somatisches yoga", "yoga abnehmen"],
+    "fr": ["yoga sur chaise", "yoga assis", "yoga pour seniors", "yoga somatique", "pilates au mur", "yoga maigrir"],
+    "es": ["yoga en silla", "yoga para mayores", "yoga somático", "pilates en pared", "yoga para adelgazar"],
+    "it": ["yoga sulla sedia", "yoga per anziani", "yoga somatico", "pilates al muro", "yoga dimagrire"],
+    "nl": ["stoelyoga", "yoga voor senioren", "somatische yoga", "muurpilates", "yoga afvallen"],
+    "sv": ["stolyoga", "yoga för seniorer", "somatisk yoga", "väggpilates"]
+  }
+}
