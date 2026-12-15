@@ -1,0 +1,258 @@
+{
+ "name": "taichi-exact",
+ "started": "2026-12-15T15:33:03+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [],
+ "pages": [
+  {
+   "pid": "1005170022684978",
+   "ads": 5,
+   "capped": false
+  },
+  {
+   "pid": "101244775776433",
+   "ads": 336,
+   "capped": false
+  },
+  {
+   "pid": "1017922678081067",
+   "ads": 5898,
+   "capped": false
+  },
+  {
+   "pid": "1019672834567765",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "pid": "1021412087712989",
+   "ads": 17,
+   "capped": false
+  },
+  {
+   "pid": "1033921413132101",
+   "ads": 4,
+   "capped": false
+  },
+  {
+   "pid": "1053882791150118",
+   "ads": 5,
+   "capped": false
+  },
+  {
+   "pid": "105967402383749",
+   "ads": 698,
+   "capped": false
+  },
+  {
+   "pid": "1063386720183105",
+   "ads": 430,
+   "capped": false
+  },
+  {
+   "pid": "107332328073228",
+   "ads": 472,
+   "capped": false
+  },
+  {
+   "pid": "1082072918317638",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "pid": "108639952106344",
+   "ads": 29,
+   "capped": false
+  },
+  {
+   "pid": "1102708282919147",
+   "ads": 10,
+   "capped": false
+  },
+  {
+   "pid": "113595348382423",
+   "ads": 45,
+   "capped": false
+  },
+  {
+   "pid": "116143894813499",
+   "ads": 4436,
+   "capped": false
+  },
+  {
+   "pid": "1226480447209253",
+   "ads": 48,
+   "capped": false
+  },
+  {
+   "pid": "1274332672438046",
+   "ads": 7,
+   "capped": false
+  },
+  {
+   "pid": "1296289783576721",
+   "ads": 12,
+   "capped": false
+  },
+  {
+   "pid": "1317123451490505",
+   "ads": 2,
+   "capped": false
+  },
+  {
+   "pid": "1320691404450418",
+   "ads": 12,
+   "capped": false
+  },
+  {
+   "pid": "1332780426586457",
+   "ads": 27,
+   "capped": false
+  },
+  {
+   "pid": "1342977308891219",
+   "ads": 23,
+   "capped": false
+  },
+  {
+   "pid": "1356809820848720",
+   "ads": 25,
+   "capped": false
+  },
+  {
+   "pid": "1368527156336434",
+   "ads": 19,
+   "capped": false
+  },
+  {
+   "pid": "1385548117984645",
+   "ads": 27,
+   "capped": false
+  },
+  {
+   "pid": "1390617304127379",
+   "ads": 63,
+   "capped": false
+  },
+  {
+   "pid": "1393823623824550",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "pid": "1394196170446419",
+   "ads": 13,
+   "capped": false
+  },
+  {
+   "pid": "1402752232927636",
+   "ads": 32,
+   "capped": false
+  },
+  {
+   "pid": "1414174981773781",
+   "ads": 80,
+   "capped": false
+  },
+  {
+   "pid": "1417806244754919",
+   "ads": 35,
+   "capped": false
+  },
+  {
+   "pid": "1420713131133933",
+   "ads": 6,
+   "capped": false
+  },
+  {
+   "pid": "1422589114260212",
+   "ads": 14,
+   "capped": false
+  },
+  {
+   "pid": "1423350620872634",
+   "ads": 8,
+   "capped": false
+  },
+  {
+   "pid": "1426920243845775",
+   "ads": 57,
+   "capped": false
+  },
+  {
+   "pid": "1427122017158228",
+   "ads": 5,
+   "capped": false
+  },
+  {
+   "pid": "1455033704357439",
+   "ads": 335,
+   "capped": false
+  },
+  {
+   "pid": "1458110317380486",
+   "ads": 22,
+   "capped": false
+  },
+  {
+   "pid": "1486527701205565",
+   "ads": 7,
+   "capped": false
+  },
+  {
+   "pid": "1494912717041341",
+   "ads": 7,
+   "capped": false
+  },
+  {
+   "pid": "1568539516332715",
+   "ads": 22,
+   "capped": false
+  },
+  {
+   "pid": "165580083305872",
+   "ads": 308,
+   "capped": false
+  },
+  {
+   "pid": "1786649188289074",
+   "ads": 74,
+   "capped": false
+  },
+  {
+   "pid": "218648748557434",
+   "ads": 559,
+   "capped": false
+  },
+  {
+   "pid": "321291277727767",
+   "ads": 34,
+   "capped": false
+  },
+  {
+   "pid": "344309375441896",
+   "ads": 86,
+   "capped": false
+  },
+  {
+   "pid": "402196699645505",
+   "ads": 27,
+   "capped": false
+  }
+ ],
+ "errors": [],
+ "stopped": "laikas (puslapiai)",
+ "n_ads": 14381,
+ "n_pages": 44,
+ "finished": "2026-12-15T19:36:12+00:00"
+}
