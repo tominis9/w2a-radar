@@ -1,0 +1,564 @@
+{
+ "name": "chairyoga",
+ "started": "2026-12-15T13:14:31+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [
+  {
+   "term": "chair yoga",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "chair pilates",
+   "ads": 552,
+   "capped": false
+  },
+  {
+   "term": "yoga for seniors",
+   "ads": 772,
+   "capped": false
+  },
+  {
+   "term": "yoga over 50",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "somatic yoga",
+   "ads": 204,
+   "capped": false
+  },
+  {
+   "term": "somatic exercises",
+   "ads": 128,
+   "capped": false
+  },
+  {
+   "term": "wall pilates",
+   "ads": 540,
+   "capped": false
+  },
+  {
+   "term": "yoga plan",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "yoga challenge",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "28 day yoga",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "yoga for weight loss",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "yoga for beginners",
+   "ads": 1109,
+   "capped": false
+  },
+  {
+   "term": "lazy yoga",
+   "ads": 998,
+   "capped": false
+  },
+  {
+   "term": "bed yoga",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "yoga-go",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "stuhl-yoga",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "stuhlyoga",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "yoga auf dem stuhl",
+   "ads": 763,
+   "capped": false
+  },
+  {
+   "term": "yoga für senioren",
+   "ads": 426,
+   "capped": false
+  },
+  {
+   "term": "sitzyoga",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "term": "wand-pilates",
+   "ads": 141,
+   "capped": false
+  },
+  {
+   "term": "somatisches yoga",
+   "ads": 4,
+   "capped": false
+  },
+  {
+   "term": "yoga abnehmen",
+   "ads": 224,
+   "capped": false
+  },
+  {
+   "term": "yoga sur chaise",
+   "ads": 1159,
+   "capped": false
+  },
+  {
+   "term": "yoga assis",
+   "ads": 167,
+   "capped": false
+  },
+  {
+   "term": "yoga pour seniors",
+   "ads": 82,
+   "capped": false
+  },
+  {
+   "term": "yoga somatique",
+   "ads": 9,
+   "capped": false
+  },
+  {
+   "term": "pilates au mur",
+   "ads": 31,
+   "capped": false
+  },
+  {
+   "term": "yoga maigrir",
+   "ads": 55,
+   "capped": false
+  },
+  {
+   "term": "yoga en silla",
+   "ads": 1429,
+   "capped": true
+  },
+  {
+   "term": "yoga para mayores",
+   "ads": 351,
+   "capped": false
+  },
+  {
+   "term": "yoga somático",
+   "ads": 22,
+   "capped": false
+  },
+  {
+   "term": "pilates en pared",
+   "ads": 57,
+   "capped": false
+  },
+  {
+   "term": "yoga para adelgazar",
+   "ads": 6,
+   "capped": false
+  },
+  {
+   "term": "yoga sulla sedia",
+   "ads": 76,
+   "capped": false
+  },
+  {
+   "term": "yoga per anziani",
+   "ads": 29,
+   "capped": false
+  },
+  {
+   "term": "yoga somatico",
+   "ads": 22,
+   "capped": false
+  },
+  {
+   "term": "pilates al muro",
+   "ads": 44,
+   "capped": false
+  },
+  {
+   "term": "yoga dimagrire",
+   "ads": 88,
+   "capped": false
+  },
+  {
+   "term": "stoelyoga",
+   "ads": 6,
+   "capped": false
+  },
+  {
+   "term": "yoga voor senioren",
+   "ads": 2,
+   "capped": false
+  },
+  {
+   "term": "somatische yoga",
+   "ads": 11,
+   "capped": false
+  },
+  {
+   "term": "muurpilates",
+   "ads": 36,
+   "capped": false
+  },
+  {
+   "term": "yoga afvallen",
+   "ads": 43,
+   "capped": false
+  },
+  {
+   "term": "stolyoga",
+   "ads": 9,
+   "capped": false
+  },
+  {
+   "term": "yoga för seniorer",
+   "ads": 5,
+   "capped": false
+  },
+  {
+   "term": "somatisk yoga",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "term": "väggpilates",
+   "ads": 7,
+   "capped": false
+  }
+ ],
+ "pages": [
+  {
+   "pid": "634831853049475",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "101160458541484",
+   "ads": 1875,
+   "capped": false
+  },
+  {
+   "pid": "1348832878310187",
+   "ads": 1020,
+   "capped": false
+  },
+  {
+   "pid": "1100533076468908",
+   "ads": 240,
+   "capped": false
+  },
+  {
+   "pid": "116143894813499",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1067250486468120",
+   "ads": 214,
+   "capped": false
+  },
+  {
+   "pid": "104116678816422",
+   "ads": 941,
+   "capped": false
+  },
+  {
+   "pid": "1267157373141648",
+   "ads": 240,
+   "capped": false
+  },
+  {
+   "pid": "459465313927225",
+   "ads": 112,
+   "capped": false
+  },
+  {
+   "pid": "925211834006451",
+   "ads": 198,
+   "capped": false
+  },
+  {
+   "pid": "111338862033593",
+   "ads": 84,
+   "capped": false
+  },
+  {
+   "pid": "1093395073866726",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1395700166949825",
+   "ads": 104,
+   "capped": false
+  },
+  {
+   "pid": "522525610940993",
+   "ads": 350,
+   "capped": false
+  },
+  {
+   "pid": "442718008928671",
+   "ads": 2404,
+   "capped": false
+  },
+  {
+   "pid": "1379266031941171",
+   "ads": 304,
+   "capped": false
+  },
+  {
+   "pid": "1113562495184986",
+   "ads": 448,
+   "capped": false
+  },
+  {
+   "pid": "1381116791753419",
+   "ads": 143,
+   "capped": false
+  },
+  {
+   "pid": "1096133720240816",
+   "ads": 295,
+   "capped": false
+  },
+  {
+   "pid": "1346565821879993",
+   "ads": 43,
+   "capped": false
+  },
+  {
+   "pid": "1419379927924528",
+   "ads": 92,
+   "capped": false
+  },
+  {
+   "pid": "420362471161663",
+   "ads": 535,
+   "capped": false
+  },
+  {
+   "pid": "1022649434257360",
+   "ads": 279,
+   "capped": false
+  },
+  {
+   "pid": "1383455438180908",
+   "ads": 777,
+   "capped": false
+  },
+  {
+   "pid": "187762815474579",
+   "ads": 125,
+   "capped": false
+  },
+  {
+   "pid": "103849549446031",
+   "ads": 121,
+   "capped": false
+  },
+  {
+   "pid": "856718427522248",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "pid": "101244775776433",
+   "ads": 336,
+   "capped": false
+  },
+  {
+   "pid": "369956133177978",
+   "ads": 73,
+   "capped": false
+  },
+  {
+   "pid": "1441296829070909",
+   "ads": 113,
+   "capped": false
+  },
+  {
+   "pid": "504150149429724",
+   "ads": 1901,
+   "capped": false
+  },
+  {
+   "pid": "508165142371431",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "157759667424629",
+   "ads": 1534,
+   "capped": false
+  },
+  {
+   "pid": "1253586934509602",
+   "ads": 71,
+   "capped": false
+  },
+  {
+   "pid": "1100642523131163",
+   "ads": 530,
+   "capped": false
+  },
+  {
+   "pid": "1241572272366233",
+   "ads": 82,
+   "capped": false
+  },
+  {
+   "pid": "106812921143860",
+   "ads": 160,
+   "capped": false
+  },
+  {
+   "pid": "886097851246186",
+   "ads": 1093,
+   "capped": false
+  },
+  {
+   "pid": "640564929147593",
+   "ads": 99,
+   "capped": false
+  },
+  {
+   "pid": "107332328073228",
+   "ads": 473,
+   "capped": false
+  },
+  {
+   "pid": "752152857972324",
+   "ads": 66,
+   "capped": false
+  },
+  {
+   "pid": "462297883637830",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1184091564789600",
+   "ads": 1791,
+   "capped": false
+  },
+  {
+   "pid": "1342317248967706",
+   "ads": 19,
+   "capped": false
+  },
+  {
+   "pid": "441097122413320",
+   "ads": 184,
+   "capped": false
+  },
+  {
+   "pid": "63628258782",
+   "ads": 140,
+   "capped": false
+  },
+  {
+   "pid": "110911655161615",
+   "ads": 2294,
+   "capped": false
+  },
+  {
+   "pid": "175660335621180",
+   "ads": 607,
+   "capped": false
+  },
+  {
+   "pid": "105881954427563",
+   "ads": 26,
+   "capped": false
+  },
+  {
+   "pid": "796079886929559",
+   "ads": 13,
+   "capped": false
+  },
+  {
+   "pid": "100175708304469",
+   "ads": 62,
+   "capped": false
+  },
+  {
+   "pid": "460902443779283",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "387010387827818",
+   "ads": 625,
+   "capped": false
+  },
+  {
+   "pid": "1508873848974495",
+   "ads": 5,
+   "capped": false
+  },
+  {
+   "pid": "801343223072229",
+   "ads": 60,
+   "capped": false
+  },
+  {
+   "pid": "1401817753015697",
+   "ads": 407,
+   "capped": false
+  },
+  {
+   "pid": "891855677333357",
+   "ads": 2,
+   "capped": false
+  },
+  {
+   "pid": "812313721971266",
+   "ads": 44,
+   "capped": false
+  },
+  {
+   "pid": "833616716504108",
+   "ads": 32,
+   "capped": false
+  },
+  {
+   "pid": "1173579039169074",
+   "ads": 149,
+   "capped": false
+  }
+ ],
+ "errors": [],
+ "stopped": "",
+ "n_ads": 47583,
+ "n_pages": 1895,
+ "finished": "2026-12-15T15:32:33+00:00"
+}
