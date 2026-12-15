@@ -103,7 +103,7 @@ def run(name):
         write_jsonl_gz(OUT / f"{name}.jsonl.gz", list(ads.values()))
         (OUT / f"{name}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    terms = list(dict.fromkeys(t for lst in spec["terms"].values() for t in lst))
+    terms = list(dict.fromkeys(t for lst in spec.get("terms", {}).values() for t in lst))
     kw_pages = int(spec.get("max_pages_per_term", 6))
     multi_ok = True
     with requests.Session() as s:
@@ -143,8 +143,11 @@ def run(name):
 
             # 2 etapas: visos aktyvios dažniausių puslapių reklamos
             cnt = Counter(r["pid"] for r in ads.values() if r["pid"])
-            top = [p for p, n in cnt.most_common(int(spec.get("max_pages_full", 60)))
-                   if n >= int(spec.get("min_ads_for_full", 3))]
+            if spec.get("page_ids"):
+                top = [str(p) for p in spec["page_ids"]]
+            else:
+                top = [p for p, n in cnt.most_common(int(spec.get("max_pages_full", 60)))
+                       if n >= int(spec.get("min_ads_for_full", 3))]
             pg_pages = int(spec.get("max_pages_per_page", 12))
             for i, pid in enumerate(top, 1):
                 if time.time() > deadline:
