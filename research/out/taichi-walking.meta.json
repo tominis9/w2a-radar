@@ -1,0 +1,554 @@
+{
+ "name": "taichi-walking",
+ "started": "2026-12-15T10:48:21+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [
+  {
+   "term": "tai chi",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "taichi",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "tai chi walking",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "chair tai chi",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "qigong",
+   "ads": 423,
+   "capped": false
+  },
+  {
+   "term": "qi gong",
+   "ads": 246,
+   "capped": false
+  },
+  {
+   "term": "walking plan",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "walking challenge",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "indoor walking",
+   "ads": 1395,
+   "capped": true
+  },
+  {
+   "term": "walking workout",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "lymphatic walking",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "walking yoga",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "walking pilates",
+   "ads": 689,
+   "capped": false
+  },
+  {
+   "term": "japanese walking",
+   "ads": 1339,
+   "capped": true
+  },
+  {
+   "term": "walkfit",
+   "ads": 973,
+   "capped": false
+  },
+  {
+   "term": "tai chi gehen",
+   "ads": 539,
+   "capped": false
+  },
+  {
+   "term": "gehplan",
+   "ads": 62,
+   "capped": false
+  },
+  {
+   "term": "geh-challenge",
+   "ads": 76,
+   "capped": false
+  },
+  {
+   "term": "gehen abnehmen",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "spazieren abnehmen",
+   "ads": 482,
+   "capped": false
+  },
+  {
+   "term": "walking abnehmen",
+   "ads": 59,
+   "capped": false
+  },
+  {
+   "term": "marche tai chi",
+   "ads": 590,
+   "capped": false
+  },
+  {
+   "term": "plan de marche",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "programme de marche",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "marche lymphatique",
+   "ads": 1182,
+   "capped": false
+  },
+  {
+   "term": "défi marche",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "marche maigrir",
+   "ads": 390,
+   "capped": false
+  },
+  {
+   "term": "caminata tai chi",
+   "ads": 181,
+   "capped": false
+  },
+  {
+   "term": "plan de caminata",
+   "ads": 265,
+   "capped": false
+  },
+  {
+   "term": "reto de caminata",
+   "ads": 276,
+   "capped": false
+  },
+  {
+   "term": "caminar adelgazar",
+   "ads": 34,
+   "capped": false
+  },
+  {
+   "term": "caminata en casa",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "camminata tai chi",
+   "ads": 481,
+   "capped": false
+  },
+  {
+   "term": "piano di camminata",
+   "ads": 467,
+   "capped": false
+  },
+  {
+   "term": "camminata linfatica",
+   "ads": 70,
+   "capped": false
+  },
+  {
+   "term": "camminare dimagrire",
+   "ads": 163,
+   "capped": false
+  },
+  {
+   "term": "sfida camminata",
+   "ads": 546,
+   "capped": false
+  },
+  {
+   "term": "tai chi wandelen",
+   "ads": 5,
+   "capped": false
+  },
+  {
+   "term": "wandelplan",
+   "ads": 6,
+   "capped": false
+  },
+  {
+   "term": "wandelschema",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "term": "wandel challenge",
+   "ads": 8,
+   "capped": false
+  },
+  {
+   "term": "wandelen afvallen",
+   "ads": 61,
+   "capped": false
+  },
+  {
+   "term": "tai chi promenad",
+   "ads": 26,
+   "capped": false
+  },
+  {
+   "term": "promenadplan",
+   "ads": 1,
+   "capped": false
+  },
+  {
+   "term": "promenadutmaning",
+   "ads": 18,
+   "capped": false
+  },
+  {
+   "term": "promenad gå ner i vikt",
+   "ads": 141,
+   "capped": false
+  }
+ ],
+ "pages": [
+  {
+   "pid": "634831853049475",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1017922678081067",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "102851792219319",
+   "ads": 570,
+   "capped": false
+  },
+  {
+   "pid": "882745201589363",
+   "ads": 765,
+   "capped": false
+  },
+  {
+   "pid": "101160458541484",
+   "ads": 1321,
+   "capped": false
+  },
+  {
+   "pid": "1167920133071769",
+   "ads": 1499,
+   "capped": false
+  },
+  {
+   "pid": "109977344811448",
+   "ads": 269,
+   "capped": false
+  },
+  {
+   "pid": "1190963527426896",
+   "ads": 246,
+   "capped": false
+  },
+  {
+   "pid": "1348832878310187",
+   "ads": 996,
+   "capped": false
+  },
+  {
+   "pid": "822173597647925",
+   "ads": 1200,
+   "capped": false
+  },
+  {
+   "pid": "1277140422155614",
+   "ads": 797,
+   "capped": false
+  },
+  {
+   "pid": "1028143883725142",
+   "ads": 529,
+   "capped": false
+  },
+  {
+   "pid": "826736140525982",
+   "ads": 159,
+   "capped": false
+  },
+  {
+   "pid": "443874082417657",
+   "ads": 725,
+   "capped": false
+  },
+  {
+   "pid": "1219215844614503",
+   "ads": 142,
+   "capped": false
+  },
+  {
+   "pid": "106059717857087",
+   "ads": 671,
+   "capped": false
+  },
+  {
+   "pid": "104302194736646",
+   "ads": 179,
+   "capped": false
+  },
+  {
+   "pid": "1050703551467144",
+   "ads": 2311,
+   "capped": false
+  },
+  {
+   "pid": "358109994287785",
+   "ads": 877,
+   "capped": false
+  },
+  {
+   "pid": "1418249911373967",
+   "ads": 121,
+   "capped": false
+  },
+  {
+   "pid": "645755591960837",
+   "ads": 158,
+   "capped": false
+  },
+  {
+   "pid": "473256339205325",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1312771035259358",
+   "ads": 192,
+   "capped": false
+  },
+  {
+   "pid": "1389625884232814",
+   "ads": 75,
+   "capped": false
+  },
+  {
+   "pid": "1250098668179203",
+   "ads": 720,
+   "capped": false
+  },
+  {
+   "pid": "264461000078255",
+   "ads": 181,
+   "capped": false
+  },
+  {
+   "pid": "850292388166176",
+   "ads": 492,
+   "capped": false
+  },
+  {
+   "pid": "102710045137290",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1505044069350508",
+   "ads": 791,
+   "capped": false
+  },
+  {
+   "pid": "1003504152855893",
+   "ads": 218,
+   "capped": false
+  },
+  {
+   "pid": "104116678816422",
+   "ads": 956,
+   "capped": false
+  },
+  {
+   "pid": "488987310966487",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1410774118778827",
+   "ads": 107,
+   "capped": false
+  },
+  {
+   "pid": "391683727352898",
+   "ads": 62,
+   "capped": false
+  },
+  {
+   "pid": "508367632364561",
+   "ads": 832,
+   "capped": false
+  },
+  {
+   "pid": "1250310358176481",
+   "ads": 749,
+   "capped": false
+  },
+  {
+   "pid": "1395700166949825",
+   "ads": 104,
+   "capped": false
+  },
+  {
+   "pid": "111880488541693",
+   "ads": 61,
+   "capped": false
+  },
+  {
+   "pid": "774801212380646",
+   "ads": 143,
+   "capped": false
+  },
+  {
+   "pid": "709409825582498",
+   "ads": 99,
+   "capped": false
+  },
+  {
+   "pid": "608650595820049",
+   "ads": 275,
+   "capped": false
+  },
+  {
+   "pid": "1460415830481788",
+   "ads": 124,
+   "capped": false
+  },
+  {
+   "pid": "1455761850954457",
+   "ads": 46,
+   "capped": false
+  },
+  {
+   "pid": "1286064491266283",
+   "ads": 266,
+   "capped": false
+  },
+  {
+   "pid": "1292932477217268",
+   "ads": 251,
+   "capped": false
+  },
+  {
+   "pid": "464557340083661",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1361617397044465",
+   "ads": 753,
+   "capped": false
+  },
+  {
+   "pid": "1462830600252330",
+   "ads": 76,
+   "capped": false
+  },
+  {
+   "pid": "103893234658812",
+   "ads": 321,
+   "capped": false
+  },
+  {
+   "pid": "108164801052169",
+   "ads": 66,
+   "capped": false
+  },
+  {
+   "pid": "893509913839002",
+   "ads": 49,
+   "capped": false
+  },
+  {
+   "pid": "255536184593646",
+   "ads": 54,
+   "capped": false
+  },
+  {
+   "pid": "1027222507149166",
+   "ads": 411,
+   "capped": false
+  },
+  {
+   "pid": "1195760453625690",
+   "ads": 123,
+   "capped": false
+  },
+  {
+   "pid": "1100533076468908",
+   "ads": 242,
+   "capped": false
+  },
+  {
+   "pid": "1067250486468120",
+   "ads": 217,
+   "capped": false
+  },
+  {
+   "pid": "1549349104924709",
+   "ads": 928,
+   "capped": false
+  },
+  {
+   "pid": "1412517835273819",
+   "ads": 197,
+   "capped": false
+  },
+  {
+   "pid": "211874999227684",
+   "ads": 112,
+   "capped": false
+  },
+  {
+   "pid": "482761314920866",
+   "ads": 3000,
+   "capped": true
+  }
+ ],
+ "errors": [],
+ "stopped": "",
+ "n_ads": 61289,
+ "n_pages": 3915,
+ "finished": "2026-12-15T13:14:05+00:00"
+}
