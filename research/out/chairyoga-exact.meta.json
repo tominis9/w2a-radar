@@ -1,0 +1,113 @@
+{
+ "name": "chairyoga-exact",
+ "started": "2026-12-15T19:46:05+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [],
+ "pages": [
+  {
+   "pid": "1034526156412674",
+   "ads": 11,
+   "capped": false
+  },
+  {
+   "pid": "103995336066375",
+   "ads": 15,
+   "capped": false
+  },
+  {
+   "pid": "1107276039143075",
+   "ads": 3,
+   "capped": false
+  },
+  {
+   "pid": "113070181854158",
+   "ads": 47,
+   "capped": false
+  },
+  {
+   "pid": "116143894813499",
+   "ads": 4852,
+   "capped": false
+  },
+  {
+   "pid": "116336251560629",
+   "ads": 16,
+   "capped": false
+  },
+  {
+   "pid": "1269280712931726",
+   "ads": 112,
+   "capped": false
+  },
+  {
+   "pid": "1315758274961622",
+   "ads": 195,
+   "capped": false
+  },
+  {
+   "pid": "1320691404450418",
+   "ads": 12,
+   "capped": false
+  },
+  {
+   "pid": "1368527156336434",
+   "ads": 19,
+   "capped": false
+  },
+  {
+   "pid": "1494912717041341",
+   "ads": 16,
+   "capped": false
+  },
+  {
+   "pid": "489302127600334",
+   "ads": 185,
+   "capped": false
+  },
+  {
+   "pid": "506835102523609",
+   "ads": 73,
+   "capped": false
+  },
+  {
+   "pid": "508367632364561",
+   "ads": 827,
+   "capped": false
+  },
+  {
+   "pid": "508419842352205",
+   "ads": 31,
+   "capped": false
+  },
+  {
+   "pid": "627957673738528",
+   "ads": 142,
+   "capped": false
+  },
+  {
+   "pid": "628135117055031",
+   "ads": 13,
+   "capped": false
+  },
+  {
+   "pid": "634831853049475",
+   "ads": 3829,
+   "capped": false
+  }
+ ],
+ "errors": [],
+ "stopped": "laikas (puslapiai)",
+ "n_ads": 10398,
+ "n_pages": 18,
+ "finished": "2026-12-15T22:12:07+00:00"
+}
