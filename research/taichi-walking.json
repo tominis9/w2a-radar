@@ -1,0 +1,18 @@
+{
+  "title": "Web2app: Tai Chi ir vaikščiojimas",
+  "max_pages_per_term": 6,
+  "max_pages_full": 60,
+  "min_ads_for_full": 3,
+  "max_pages_per_page": 12,
+  "min_seconds_between_calls": 20,
+  "max_runtime_minutes": 300,
+  "terms": {
+    "all": ["tai chi", "taichi", "tai chi walking", "chair tai chi", "qigong", "qi gong", "walking plan", "walking challenge", "indoor walking", "walking workout", "lymphatic walking", "walking yoga", "walking pilates", "japanese walking", "walkfit"],
+    "de": ["tai chi gehen", "gehplan", "geh-challenge", "gehen abnehmen", "spazieren abnehmen", "walking abnehmen"],
+    "fr": ["marche tai chi", "plan de marche", "programme de marche", "marche lymphatique", "défi marche", "marche maigrir"],
+    "es": ["caminata tai chi", "plan de caminata", "reto de caminata", "caminar adelgazar", "caminata en casa"],
+    "it": ["camminata tai chi", "piano di camminata", "camminata linfatica", "camminare dimagrire", "sfida camminata"],
+    "nl": ["tai chi wandelen", "wandelplan", "wandelschema", "wandel challenge", "wandelen afvallen"],
+    "sv": ["tai chi promenad", "promenadplan", "promenadutmaning", "promenad gå ner i vikt"]
+  }
+}
