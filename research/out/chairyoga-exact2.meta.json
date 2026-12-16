@@ -1,0 +1,73 @@
+{
+ "name": "chairyoga-exact2",
+ "started": "2026-12-16T08:10:49+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [],
+ "pages": [
+  {
+   "pid": "739675249219145",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "pid": "744790732044752",
+   "ads": 173,
+   "capped": false
+  },
+  {
+   "pid": "755136764356556",
+   "ads": 10,
+   "capped": false
+  },
+  {
+   "pid": "833616716504108",
+   "ads": 32,
+   "capped": false
+  },
+  {
+   "pid": "873741095812805",
+   "ads": 4,
+   "capped": false
+  },
+  {
+   "pid": "875401398997463",
+   "ads": 20,
+   "capped": false
+  },
+  {
+   "pid": "875852548938835",
+   "ads": 54,
+   "capped": false
+  },
+  {
+   "pid": "925211834006451",
+   "ads": 198,
+   "capped": false
+  },
+  {
+   "pid": "937769336094608",
+   "ads": 3,
+   "capped": false
+  },
+  {
+   "pid": "948807561646878",
+   "ads": 17,
+   "capped": false
+  }
+ ],
+ "errors": [],
+ "stopped": "",
+ "n_ads": 511,
+ "n_pages": 9,
+ "finished": "2026-12-16T08:16:50+00:00"
+}
