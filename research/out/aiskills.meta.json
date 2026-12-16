@@ -1,0 +1,599 @@
+{
+ "name": "aiskills",
+ "started": "2026-12-16T15:15:03+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [
+  {
+   "term": "learn AI",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "AI for seniors",
+   "ads": 1389,
+   "capped": true
+  },
+  {
+   "term": "AI for beginners",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "AI over 50",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "ChatGPT for beginners",
+   "ads": 206,
+   "capped": false
+  },
+  {
+   "term": "learn ChatGPT",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "ChatGPT guide",
+   "ads": 621,
+   "capped": false
+  },
+  {
+   "term": "Claude guide",
+   "ads": 847,
+   "capped": false
+  },
+  {
+   "term": "learn Claude",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "Gemini guide",
+   "ads": 184,
+   "capped": false
+  },
+  {
+   "term": "AI course",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "AI challenge",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "28 day AI",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "AI made simple",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "AI skills",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "prompt guide",
+   "ads": 742,
+   "capped": false
+  },
+  {
+   "term": "tech for seniors",
+   "ads": 274,
+   "capped": false
+  },
+  {
+   "term": "smartphone for seniors",
+   "ads": 107,
+   "capped": false
+  },
+  {
+   "term": "digital skills seniors",
+   "ads": 28,
+   "capped": false
+  },
+  {
+   "term": "KI lernen",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "KI für Senioren",
+   "ads": 99,
+   "capped": false
+  },
+  {
+   "term": "KI für Anfänger",
+   "ads": 583,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT lernen",
+   "ads": 107,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT für Anfänger",
+   "ads": 29,
+   "capped": false
+  },
+  {
+   "term": "KI Kurs",
+   "ads": 1017,
+   "capped": false
+  },
+  {
+   "term": "Smartphone für Senioren",
+   "ads": 269,
+   "capped": false
+  },
+  {
+   "term": "apprendre l'IA",
+   "ads": 1208,
+   "capped": false
+  },
+  {
+   "term": "IA pour les seniors",
+   "ads": 211,
+   "capped": false
+  },
+  {
+   "term": "IA pour débutants",
+   "ads": 615,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT débutant",
+   "ads": 20,
+   "capped": false
+  },
+  {
+   "term": "formation IA",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "smartphone seniors",
+   "ads": 107,
+   "capped": false
+  },
+  {
+   "term": "aprender IA",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "IA para mayores",
+   "ads": 427,
+   "capped": false
+  },
+  {
+   "term": "IA para principiantes",
+   "ads": 404,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT para principiantes",
+   "ads": 12,
+   "capped": false
+  },
+  {
+   "term": "curso de IA",
+   "ads": 1500,
+   "capped": true
+  },
+  {
+   "term": "móvil para mayores",
+   "ads": 573,
+   "capped": false
+  },
+  {
+   "term": "imparare l'IA",
+   "ads": 230,
+   "capped": false
+  },
+  {
+   "term": "IA per anziani",
+   "ads": 23,
+   "capped": false
+  },
+  {
+   "term": "IA per principianti",
+   "ads": 42,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT per principianti",
+   "ads": 1,
+   "capped": false
+  },
+  {
+   "term": "corso IA",
+   "ads": 469,
+   "capped": false
+  },
+  {
+   "term": "smartphone per anziani",
+   "ads": 27,
+   "capped": false
+  },
+  {
+   "term": "AI leren",
+   "ads": 531,
+   "capped": false
+  },
+  {
+   "term": "AI voor senioren",
+   "ads": 7,
+   "capped": false
+  },
+  {
+   "term": "AI voor beginners",
+   "ads": 73,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT leren",
+   "ads": 51,
+   "capped": false
+  },
+  {
+   "term": "AI cursus",
+   "ads": 866,
+   "capped": false
+  },
+  {
+   "term": "smartphone voor senioren",
+   "ads": 14,
+   "capped": false
+  },
+  {
+   "term": "lär dig AI",
+   "ads": 307,
+   "capped": false
+  },
+  {
+   "term": "AI för seniorer",
+   "ads": 2,
+   "capped": false
+  },
+  {
+   "term": "AI för nybörjare",
+   "ads": 48,
+   "capped": false
+  },
+  {
+   "term": "ChatGPT nybörjare",
+   "ads": 1,
+   "capped": false
+  },
+  {
+   "term": "AI kurs",
+   "ads": 541,
+   "capped": false
+  }
+ ],
+ "pages": [
+  {
+   "pid": "104781132385804",
+   "ads": 2750,
+   "capped": true
+  },
+  {
+   "pid": "637931626305942",
+   "ads": 1063,
+   "capped": false
+  },
+  {
+   "pid": "160715131231081",
+   "ads": 619,
+   "capped": false
+  },
+  {
+   "pid": "1135898492932797",
+   "ads": 542,
+   "capped": false
+  },
+  {
+   "pid": "1319219337933810",
+   "ads": 793,
+   "capped": false
+  },
+  {
+   "pid": "1085736294621466",
+   "ads": 1917,
+   "capped": false
+  },
+  {
+   "pid": "1299951793196848",
+   "ads": 474,
+   "capped": false
+  },
+  {
+   "pid": "299444883776679",
+   "ads": 862,
+   "capped": false
+  },
+  {
+   "pid": "1550615405233793",
+   "ads": 393,
+   "capped": false
+  },
+  {
+   "pid": "665728266629091",
+   "ads": 398,
+   "capped": false
+  },
+  {
+   "pid": "952797297924806",
+   "ads": 1747,
+   "capped": false
+  },
+  {
+   "pid": "1017922678081067",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "568397243033158",
+   "ads": 3000,
+   "capped": true
+  },
+  {
+   "pid": "1108981528960799",
+   "ads": 363,
+   "capped": false
+  },
+  {
+   "pid": "102655155235928",
+   "ads": 1056,
+   "capped": false
+  },
+  {
+   "pid": "915682298293236",
+   "ads": 125,
+   "capped": false
+  },
+  {
+   "pid": "1143127628883962",
+   "ads": 147,
+   "capped": false
+  },
+  {
+   "pid": "101160458541484",
+   "ads": 2768,
+   "capped": true
+  },
+  {
+   "pid": "1226607180543883",
+   "ads": 206,
+   "capped": false
+  },
+  {
+   "pid": "1208271639027582",
+   "ads": 154,
+   "capped": false
+  },
+  {
+   "pid": "1301652403029851",
+   "ads": 170,
+   "capped": false
+  },
+  {
+   "pid": "868439089981780",
+   "ads": 232,
+   "capped": false
+  },
+  {
+   "pid": "1010674908989787",
+   "ads": 232,
+   "capped": false
+  },
+  {
+   "pid": "1196446180214382",
+   "ads": 104,
+   "capped": false
+  },
+  {
+   "pid": "1360649990464069",
+   "ads": 104,
+   "capped": false
+  },
+  {
+   "pid": "607960912406706",
+   "ads": 357,
+   "capped": false
+  },
+  {
+   "pid": "1595369897156239",
+   "ads": 217,
+   "capped": false
+  },
+  {
+   "pid": "1059774217228534",
+   "ads": 462,
+   "capped": false
+  },
+  {
+   "pid": "1106103639253333",
+   "ads": 378,
+   "capped": false
+  },
+  {
+   "pid": "1187693011097208",
+   "ads": 220,
+   "capped": false
+  },
+  {
+   "pid": "275542039551779",
+   "ads": 238,
+   "capped": false
+  },
+  {
+   "pid": "1250310358176481",
+   "ads": 783,
+   "capped": false
+  },
+  {
+   "pid": "1084316328104108",
+   "ads": 452,
+   "capped": false
+  },
+  {
+   "pid": "1571027716521637",
+   "ads": 76,
+   "capped": false
+  },
+  {
+   "pid": "1252070117979757",
+   "ads": 403,
+   "capped": false
+  },
+  {
+   "pid": "902621442927252",
+   "ads": 83,
+   "capped": false
+  },
+  {
+   "pid": "90987054843",
+   "ads": 274,
+   "capped": false
+  },
+  {
+   "pid": "396244403580547",
+   "ads": 167,
+   "capped": false
+  },
+  {
+   "pid": "889659220902420",
+   "ads": 417,
+   "capped": false
+  },
+  {
+   "pid": "109903158607345",
+   "ads": 291,
+   "capped": false
+  },
+  {
+   "pid": "1159682127236614",
+   "ads": 160,
+   "capped": false
+  },
+  {
+   "pid": "1366146796591827",
+   "ads": 71,
+   "capped": false
+  },
+  {
+   "pid": "1082078728331955",
+   "ads": 72,
+   "capped": false
+  },
+  {
+   "pid": "1424006330802656",
+   "ads": 400,
+   "capped": false
+  },
+  {
+   "pid": "105258285191862",
+   "ads": 59,
+   "capped": false
+  },
+  {
+   "pid": "1067580409775538",
+   "ads": 56,
+   "capped": false
+  },
+  {
+   "pid": "103386312637896",
+   "ads": 184,
+   "capped": false
+  },
+  {
+   "pid": "1322798460912090",
+   "ads": 75,
+   "capped": false
+  },
+  {
+   "pid": "1139639419242630",
+   "ads": 353,
+   "capped": false
+  },
+  {
+   "pid": "687639697774361",
+   "ads": 103,
+   "capped": false
+  },
+  {
+   "pid": "1038903609304604",
+   "ads": 92,
+   "capped": false
+  },
+  {
+   "pid": "1344575712077649",
+   "ads": 54,
+   "capped": false
+  },
+  {
+   "pid": "1353608394495954",
+   "ads": 97,
+   "capped": false
+  },
+  {
+   "pid": "537508509439252",
+   "ads": 510,
+   "capped": false
+  },
+  {
+   "pid": "1203377579514721",
+   "ads": 49,
+   "capped": false
+  },
+  {
+   "pid": "1290087807518320",
+   "ads": 235,
+   "capped": false
+  },
+  {
+   "pid": "102921707941613",
+   "ads": 199,
+   "capped": false
+  },
+  {
+   "pid": "103977514809228",
+   "ads": 137,
+   "capped": false
+  },
+  {
+   "pid": "256498926259042",
+   "ads": 174,
+   "capped": false
+  },
+  {
+   "pid": "1177938648730187",
+   "ads": 103,
+   "capped": false
+  }
+ ],
+ "errors": [],
+ "stopped": "",
+ "n_ads": 52626,
+ "n_pages": 6211,
+ "finished": "2026-12-16T17:33:06+00:00"
+}
