@@ -1,0 +1,18 @@
+{
+  "title": "Web2app: AI įgūdžiai vyresniems",
+  "max_pages_per_term": 6,
+  "max_pages_full": 60,
+  "min_ads_for_full": 5,
+  "max_pages_per_page": 12,
+  "min_seconds_between_calls": 20,
+  "max_runtime_minutes": 240,
+  "terms": {
+    "all": ["learn AI", "AI for seniors", "AI for beginners", "AI over 50", "ChatGPT for beginners", "learn ChatGPT", "ChatGPT guide", "Claude guide", "learn Claude", "Gemini guide", "AI course", "AI challenge", "28 day AI", "AI made simple", "AI skills", "prompt guide", "tech for seniors", "smartphone for seniors", "digital skills seniors"],
+    "de": ["KI lernen", "KI für Senioren", "KI für Anfänger", "ChatGPT lernen", "ChatGPT für Anfänger", "KI Kurs", "Smartphone für Senioren"],
+    "fr": ["apprendre l'IA", "IA pour les seniors", "IA pour débutants", "ChatGPT débutant", "formation IA", "smartphone seniors"],
+    "es": ["aprender IA", "IA para mayores", "IA para principiantes", "ChatGPT para principiantes", "curso de IA", "móvil para mayores"],
+    "it": ["imparare l'IA", "IA per anziani", "IA per principianti", "ChatGPT per principianti", "corso IA", "smartphone per anziani"],
+    "nl": ["AI leren", "AI voor senioren", "AI voor beginners", "ChatGPT leren", "AI cursus", "smartphone voor senioren"],
+    "sv": ["lär dig AI", "AI för seniorer", "AI för nybörjare", "ChatGPT nybörjare", "AI kurs"]
+  }
+}
