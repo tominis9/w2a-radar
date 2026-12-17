@@ -1,0 +1,93 @@
+{
+ "name": "aiskills-exact",
+ "started": "2026-12-17T08:32:49+00:00",
+ "markets": [
+  "DE",
+  "AT",
+  "FR",
+  "ES",
+  "IT",
+  "NL",
+  "IE",
+  "GB",
+  "SE"
+ ],
+ "queries": [],
+ "pages": [
+  {
+   "pid": "268993376579942",
+   "ads": 0,
+   "capped": false
+  },
+  {
+   "pid": "601827143002904",
+   "ads": 177,
+   "capped": false
+  },
+  {
+   "pid": "540596475800089",
+   "ads": 46,
+   "capped": false
+  },
+  {
+   "pid": "538359009366312",
+   "ads": 43,
+   "capped": false
+  },
+  {
+   "pid": "103220745212990",
+   "ads": 3,
+   "capped": false
+  },
+  {
+   "pid": "510918232108668",
+   "ads": 9,
+   "capped": false
+  },
+  {
+   "pid": "540345009173398",
+   "ads": 74,
+   "capped": false
+  },
+  {
+   "pid": "593241113874905",
+   "ads": 56,
+   "capped": false
+  },
+  {
+   "pid": "582490761615499",
+   "ads": 79,
+   "capped": false
+  },
+  {
+   "pid": "930048176869275",
+   "ads": 30,
+   "capped": false
+  },
+  {
+   "pid": "1203242236197763",
+   "ads": 64,
+   "capped": false
+  },
+  {
+   "pid": "767223013132706",
+   "ads": 47,
+   "capped": false
+  },
+  {
+   "pid": "112897030622129",
+   "ads": 19,
+   "capped": false
+  },
+  {
+   "pid": "751264381407374",
+   "ads": 18,
+   "capped": false
+  }
+ ],
+ "errors": [],
+ "stopped": "",
+ "n_ads": 665,
+ "n_pages": 13,
+ "finished": "2026-12-17T08:41:30+00:00"
+}
